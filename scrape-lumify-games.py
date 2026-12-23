@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Fetch MLB + NFL moneylines from Lumify (https://lumify.ai) and write CSV snapshots.
+Fetch MLB + NFL moneylines from SettleSports, formerly Lumify (https://settlesports.com) and write CSV snapshots.
 
 Betclic's public offering API is blocked (see exploration.py / README). Lumify is a
 hosted sports intelligence API with schedules, odds, and line-movement history —
 useful for the short-term goal of tracking moneyline movement over time.
 
 Setup:
-  1. Get a free instant key (no signup): https://lumify.ai/docs/ai
-  2. export LUMIFY_API_KEY=lmfy-...
+  1. Get a free instant key (no signup): https://settlesports.com/docs/ai
+  2. export LUMIFY_API_KEY=sset-...
   3. python scrape-lumify-games.py
 
 Requires: requests, pandas
@@ -24,7 +24,7 @@ from time import gmtime, strftime
 import pandas as pd
 import requests
 
-BASE_URL = os.environ.get("LUMIFY_BASE_URL", "https://lumify.ai").rstrip("/")
+BASE_URL = os.environ.get("LUMIFY_BASE_URL", "https://settlesports.com").rstrip("/")
 API_KEY = os.environ.get("LUMIFY_API_KEY", "").strip()
 SPORTS = ("mlb", "nfl")
 # Multi-book costs 2 credits/event; default pinnacle alone is 1. Override with e.g. "all".
@@ -35,7 +35,7 @@ def _headers() -> dict:
     if not API_KEY:
         raise SystemExit(
             "Missing LUMIFY_API_KEY. Get a free instant key at "
-            "https://lumify.ai/docs/ai and export LUMIFY_API_KEY=lmfy-..."
+            "https://settlesports.com/docs/ai and export LUMIFY_API_KEY=sset-..."
         )
     return {
         "Authorization": f"Bearer {API_KEY}",

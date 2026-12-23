@@ -1,7 +1,7 @@
-name: Scrape MLB/NFL odds via Lumify
+name: Scrape MLB/NFL odds via SettleSports
 
 # Alternative to the Betclic scrapers (currently blocked by CloudFront).
-# Requires repo secret: LUMIFY_API_KEY (free instant key: https://lumify.ai/docs/ai)
+# Requires repo secret: LUMIFY_API_KEY (free instant key: https://settlesports.com/docs/ai)
 
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests pandas
 
-      - name: Run Lumify scrape
+      - name: Run SettleSports scrape
         env:
           LUMIFY_API_KEY: ${{ secrets.LUMIFY_API_KEY }}
         run: python scrape-lumify-games.py
@@ -36,7 +36,7 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add data/lumify || true
-          git diff-index --quiet HEAD || git commit -m "chore: update Lumify odds snapshots"
+          git diff-index --quiet HEAD || git commit -m "chore: update SettleSports odds snapshots"
 
       - name: Push
         uses: ad-m/github-push-action@v0.6.0
